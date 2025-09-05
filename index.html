@@ -1,399 +1,365 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>gazo-block — Газобетон по заводским ценам</title>
-  <meta name="description" content="gazo-block — прямые поставки газобетона от производителя. Экологичные, энергоэффективные и прочные газоблоки по заводским ценам." />
-  <!-- Подключаем шрифт Poppins для воздушного бенто-стиля -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* ====== CSS-переменные для быстрой кастомизации темы ====== */
-    :root{
-      --bg: #f7fafc;              /* основной фон страницы — светлый */
-      --card: #ffffff;            /* фон карточек */
-      --muted: #64748b;          /* приглушённый текст */
-      --accent: #0ea5a4;         /* акцентный цвет (бирюзовый) */
-      --accent-2: #06b6d4;       /* второй акцент для градиента */
-      --radius: 14px;            /* радиус скругления — округлые кнопки */
-      --shadow: 0 6px 20px rgba(16,24,40,0.08);
-      --container: 1100px;       /* фиксированная ширина контента */
-    }
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gazo-block — Газобетон по заводским ценам</title>
+    <meta name="description" content="gazo-block — прямые поставки газобетона от производителя. Экологичные, энергоэффективные и прочные газоблоки по заводским ценам." />
+    <!-- Подключаем шрифт Poppins для воздушного бенто-стиля -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== CSS-переменные для быстрой кастомизации темы ====== */
+        :root {
+            --bg: #f7fafc; /* основной фон страницы — светлый */
+            --card: #ffffff; /* фон карточек */
+            --muted: #64748b; /* приглушённый текст */
+            --accent: #0ea5a4; /* акцентный цвет (бирюзовый) */
+            --accent-2: #06b6d4; /* второй акцент для градиента */
+            --radius: 14px; /* радиус скругления — округлые кнопки */
+            --shadow: 0 6px 20px rgba(16,24,40,0.08);
+            --container: 1100px; /* фиксированная ширина контента */
+            --fade-duration: 260ms;
+        }
 
-    /* ====== Базовые стили ====== */
-    *{box-sizing: border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background: var(--bg);
-      color: #0f172a;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      line-height:1.45;
-    }
+        /* ====== Сброс и баз */
+        * {
+            box-sizing: border-box
+        }
 
-    /* ====== Контейнер для центрирования контента ====== */
-    .container{
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+        html, body {
+            height: 100%
+        }
 
-    /* ====== Хедер (навигация) ====== */
-    header{
-      position: sticky;
-      top:0;
-      z-index:50;
-      backdrop-filter: blur(6px);
-      background: rgba(255,255,255,0.6); /* слегка прозрачный фон */
-      box-shadow: 0 1px 0 rgba(15,23,42,0.04);
-    }
-    .nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      height:70px;
-    }
-    .logo{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      font-weight:700;
-      color:var(--accent);
-      font-size:20px;
-    }
-    .nav-links{
-      display:flex;
-      gap:18px;
-      align-items:center;
-    }
-    .nav-links a{
-      color:var(--muted);
-      text-decoration:none;
-      padding:8px 12px;
-      border-radius:10px;
-      transition: all .18s ease;
-      font-weight:600;
-    }
-    .nav-links a:hover{background:rgba(14,165,164,0.06); color:var(--accent)}
+        body {
+            margin: 0;
+            font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+        }
 
-    /* ====== Hero — главный экран с фоновой фотографией ====== */
-    .hero{
-      min-height: 78vh;
-      display:flex;
-      align-items:center;
-      /* фон — заменить на images/hero.jpg */
-      background-image: url('images/hero.jpg');
-      background-size: cover;
-      background-position: center;
-      position:relative;
-      border-bottom-left-radius:40px;
-      border-bottom-right-radius:40px;
-      overflow:hidden;
-      margin-bottom:40px;
-    }
-    /* Накладываем градиент-оверлей для читаемости текста */
-    .hero::before{
-      content:'';
-      position:absolute;
-      left:0;right:0;top:0;bottom:0;
-      background: linear-gradient(180deg, rgba(2,6,23,0.25) 0%, rgba(2,6,23,0.08) 40%, rgba(255,255,255,0.02) 100%);
-      mix-blend-mode:multiply;
-    }
-    .hero-inner{
-      position:relative; /* поверх оверлея */
-      z-index:2;
-      width:100%;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:24px;
-      padding:80px 20px;
-    }
-    .hero-left{
-      max-width: 680px;
-      color: #041123;
-    }
-    .eyebrow{
-      display:inline-block;
-      background: rgba(255,255,255,0.8);
-      padding:6px 10px;
-      border-radius:999px;
-      font-weight:600;
-      margin-bottom:18px;
-    }
-    h1{
-      font-size:48px;
-      line-height:1.05;
-      margin:0 0 18px 0;
-      color: #041123;
-    }
-    .lead{
-      color:var(--muted);
-      margin-bottom:22px;
-      font-size:18px;
-    }
+        /* Контейнер */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 20px
+        }
 
-    /* Кнопки-CTA в стиле бенто: округлые, воздушные */
-    .cta{
-      display:flex;
-      gap:12px;
-      align-items:center;
-    }
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      padding:12px 18px;
-      border-radius:999px; /* полностью округлая */
-      border:none;
-      cursor:pointer;
-      font-weight:600;
-      box-shadow: var(--shadow);
-      text-decoration:none;
-    }
-    .btn-primary{
-      background: linear-gradient(90deg,var(--accent),var(--accent-2));
-      color:white;
-    }
-    .btn-ghost{
-      background:var(--card);
-      color:var(--accent);
-      border: 1px solid rgba(6,182,212,0.06);
-    }
+        /* Навигация */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(6px);
+            background: rgba(255,255,255,0.7);
+            box-shadow: 0 1px 0 rgba(15,23,42,0.04)
+        }
 
-    /* Правая колонка — небольшой карточный блок с подробностями */
-    .hero-card{
-      min-width:280px;
-      max-width:380px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
-      border-radius:18px;
-      padding:18px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(6px);
-    }
-    .hero-card h4{margin:0 0 8px 0}
-    .hero-card p{margin:0; color:var(--muted); font-size:14px}
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px
+        }
 
-    /* ====== Раздел с преимуществами (карточки) ====== */
-    .features{
-      padding: 10px 0 80px 0;
-    }
-    .features-grid{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap:18px;
-      margin-top:24px;
-    }
-    .feature{
-      background:var(--card);
-      padding:18px;
-      border-radius:14px;
-      box-shadow: 0 6px 18px rgba(11,20,30,0.04);
-      display:flex;
-      gap:12px;
-      align-items:flex-start;
-    }
-    .feature svg{flex-shrink:0}
-    .feature h5{margin:0 0 6px 0}
-    .feature p{margin:0; color:var(--muted); font-size:14px}
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 20px
+        }
 
-    /* ====== Footer ====== */
-    footer{
-      padding:40px 0;
-      color:var(--muted);
-      text-align:center;
-    }
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
 
-    /* ====== Адаптив ====== */
-    @media (max-width:980px){
-      h1{font-size:40px}
-      .features-grid{grid-template-columns:repeat(2,1fr)}
-      .hero-inner{flex-direction:column;align-items:flex-start;padding:40px 20px}
-      .hero{min-height:64vh}
-    }
-    @media (max-width:640px){
-      .nav-links{display:none}
-      .hero{border-radius:0}
-      .features-grid{grid-template-columns:1fr}
-      h1{font-size:32px}
-    }
-  </style>
+            .nav-links a {
+                color: var(--muted);
+                text-decoration: none;
+                padding: 8px 12px;
+                border-radius: 10px;
+                transition: all .18s ease;
+                font-weight: 600
+            }
+
+                .nav-links a:hover {
+                    background: rgba(14,165,164,0.06);
+                    color: var(--accent)
+                }
+
+        /* ====== Hero с фоновой картинкой в середине (img внутри для фильтров) ====== */
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            overflow: hidden;
+            margin-bottom: 40px
+        }
+
+            .hero .hero-bg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                filter: grayscale(40%) brightness(60%);
+                opacity: 0.95
+            }
+            /* Наложение мягкого серого слоя, чтобы фон сливаться с основным цветом */
+            .hero::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgba(247,250,252,0.45), rgba(247,250,252,0.55));
+                mix-blend-mode: normal
+            }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 40px 20px;
+            gap: 18px
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(255,255,255,0.85);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 600
+        }
+
+        h1 {
+            font-size: 40px;
+            margin: 0;
+            color: #041123;
+            line-height: 1.08
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 720px;
+            margin: 0 auto
+        }
+
+        /* CTA */
+        .cta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            text-decoration: none
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg,var(--accent),var(--accent-2));
+            color: white
+        }
+
+        .btn-ghost {
+            background: var(--card);
+            color: var(--accent);
+            border: 1px solid rgba(6,182,212,0.06)
+        }
+
+        /* Убираем раздел каталога с главной — место для чистого UX */
+
+        /* Секции преимуществ */
+        .features {
+            padding: 10px 0 80px 0
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 18px;
+            margin-top: 24px
+        }
+
+        .feature {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(11,20,30,0.04);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            color: var(--muted);
+            text-align: center
+        }
+
+        /* Адаптив */
+        @media(max-width:980px) {
+            h1 {
+                font-size: 36px
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .hero {
+                min-height: 64vh
+            }
+        }
+
+        @media(max-width:640px) {
+            .nav-links {
+                display: none
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr
+            }
+
+            h1 {
+                font-size: 28px
+            }
+        }
+
+        /* ====== Плавные переходы между страницами ====== */
+        .page-fade {
+            transition: opacity var(--fade-duration) ease;
+            opacity: 1
+        }
+
+            .page-fade.is-exiting {
+                opacity: 0
+            }
+
+            .page-fade.is-entering {
+                opacity: 0
+            }
+
+                .page-fade.is-entering.show {
+                    opacity: 1
+                }
+    </style>
 </head>
 <body>
-  <!-- ========== ХЕДЕР / НАВИГАЦИЯ ========== -->
-  <header>
-    <div class="container nav">
-      <div class="logo" aria-label="Логотип gazo-block">
-        <!-- Простая текстовая логотип-секция. При необходимости можно заменить на SVG. -->
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="3" y="6" width="14" height="12" rx="2" fill="var(--accent)" />
-          <rect x="5" y="8" width="10" height="2" rx="1" fill="white" />
-        </svg>
-        gazo-block
-      </div>
+    <div id="page" class="page-fade is-entering">
+        <!-- Хедер -->
+        <header>
+            <div class="container nav">
+                <div class="logo" aria-label="Логотип gazo-block">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2" fill="var(--accent)" /><rect x="5" y="8" width="10" height="2" rx="1" fill="white" /></svg>
+                    gazo-block
+                </div>
+                <nav class="nav-links" role="navigation" aria-label="Основные разделы сайта">
+                    <a href="index.html">Главная</a>
+                    <a href="#contacts">Контакты</a>
+                    <!-- Открываем каталог как отдельную страницу -->
+                    <a href="catalog.html" class="nav-catalog">Каталог</a>
+                </nav>
+            </div>
+        </header>
 
-      <!-- Навигация: О нас, Контакты, Каталог. Ссылки пока ведут на якоря на странице. -->
-      <nav class="nav-links" role="navigation" aria-label="Основные разделы сайта">
-        <a href="#about">О нас</a>
-        <a href="#contacts">Контакты</a>
-        <a href="#catalog">Каталог</a>
-      </nav>
+        <!-- Hero: изображение помещено внутри, центрировано и с фильтром (тусклость + слияние) -->
+        <main>
+            <section class="hero" role="region" aria-label="Главный экран">
+                <!-- Обратите внимание: путь к картинке — images/hero.jpg. Убедитесь, что файл называется именно так (с расширением .jpg/.png) -->
+                <img alt="стройка фон" class="hero-bg" src="images/hero.jpg" onerror="this.style.display='none'" />
+
+                <div class="hero-inner container">
+                    <div class="eyebrow">Прямо с завода</div>
+                    <h1>Газобетон по заводским ценам от производителя</h1>
+                    <p class="lead">Качественные газоблоки с доставкой и официальной гарантией. Экологично, экономично, энергоэффективно — идеальный выбор для наружных и внутренних стен.</p>
+                    <div class="cta">
+                        <a class="btn btn-primary" href="catalog.html">Перейти в каталог</a>
+                        <a class="btn btn-ghost" href="tel:+70000000000">Позвонить</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция о преимуществах -->
+            <section id="about" class="container features">
+                <h2>Что такое газоблок и почему его выбирают</h2>
+                <p style="color:var(--muted)">Коротко: газоблок (газобетон) — это легкий ячеистый бетон с хорошими тепло- и звукоизоляционными свойствами. Ниже — основные преимущества.</p>
+                <div class="features-grid">
+                    <!-- карточки преимуществ (как было) -->
+                    <article class="feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#06b6d4" stroke-width="1.5" /><path d="M8 12l2.5 3L16 9" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg><div><h5>Экологичность</h5><p>Материал базируется на природных компонентах и не выделяет вредных веществ.</p></div></article>
+                    <article class="feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="#06b6d4" stroke-width="1.5" /><path d="M8 10h8" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" /></svg><div><h5>Энергоэффективность</h5><p>Хорошая теплоизоляция снижает затраты на отопление.</p></div></article>
+                    <article class="feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18" stroke="#06b6d4" stroke-width="1.5" /><path d="M6 8v8" stroke="#06b6d4" stroke-width="1.5" /><path d="M12 8v8" stroke="#06b6d4" stroke-width="1.5" /></svg><div><h5>Экономичность</h5><p>Низкий расход раствора и быстрая кладка сокращают стоимость строительства.</p></div></article>
+                    <article class="feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#06b6d4" stroke-width="1.5" /><path d="M8 12h8" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" /></svg><div><h5>Огнестойкость</h5><p>Газоблок выдерживает высокие температуры и не горит как древесина.</p></div></article>
+                    <article class="feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h16" stroke="#06b6d4" stroke-width="1.5" /><path d="M6 16l6-9 6 9" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg><div><h5>Морозостойкость</h5><p>Подходит для регионов с циклическим замораживанием/оттаиванием.</p></div></article>
+                    <article class="feature"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#06b6d4" stroke-width="1.4" /><path d="M8 13h8" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" /></svg><div><h5>Высокая прочность</h5><p>При правильной кладке и армировании блоки демонстрируют высокую несущую способность.</p></div></article>
+                </div>
+            </section>
+
+            <!-- Контакты -->
+            <section id="contacts" class="container" style="padding-bottom:80px">
+                <h2>Контакты</h2>
+                <p style="color:var(--muted)">Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a> — Почта: <a href="mailto:info@gazo-block.example">info@gazo-block.example</a></p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container"><small>© <span id="year"></span> gazo-block — Все права защищены</small></div>
+        </footer>
     </div>
-  </header>
 
-  <!-- ========== HERO / ГЛАВНЫЙ ЭКРАН ========== -->
-  <main>
-    <section class="hero" role="region" aria-label="Главный экран">
-      <div class="container hero-inner">
-        <div class="hero-left">
-          <!-- Небольшой бейдж-надпись -->
-          <div class="eyebrow">Прямо с завода</div>
+    <script>
+        // Подставляем год
+        document.getElementById('year').textContent = new Date().getFullYear();
 
-          <!-- Главный заголовок страницы -->
-          <h1>Газобетон по заводским ценам от производителя</h1>
+        // Плавные переходы между страницами
+        (function () {
+            const page = document.getElementById('page');
+            // Входная анимация
+            requestAnimationFrame(() => {
+                page.classList.add('show');
+                page.classList.remove('is-entering');
+                page.classList.add('page-visible');
+            });
 
-          <!-- Короткая вводная --- можно заменить/подстроить под реальный УТП -->
-          <p class="lead">Качественные газоблоки с доставкой и официальной гарантией. Экологично, экономично, энергоэффективно — идеальный выбор для наружных и внутренних стен.</p>
-
-          <!-- Кнопки: переход в каталог и позвонить -->
-          <div class="cta">
-            <!-- Ссылка на секцию каталога на странице (будем делать позже) -->
-            <a class="btn btn-primary" href="#catalog">Перейти в каталог</a>
-            <!-- Телефонная ссылка: при клике откроет звонок на мобильных устройствах -->
-            <a class="btn btn-ghost" href="tel:+70000000000">Позвонить</a>
-          </div>
-        </div>
-
-        <!-- Правая карточка с преимуществами заказа/связи (быстро ознакомиться) -->
-        <aside class="hero-card" aria-label="Информация о доставке и минимальном заказе">
-          <h4>Быстрая доставка</h4>
-          <p>Доставка по регионам — от 1 поддона. Возможен самовывоз с завода.</p>
-          <hr style="margin:12px 0;border:none;border-top:1px solid rgba(15,23,42,0.04)" />
-          <h4>Есть расчет материалов</h4>
-          <p>Поможем рассчитать количество блоков по проекту — отправьте размеры или номер проекта.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ========== ОПИСАНИЕ / ЧТО ТАКОЕ ГАЗОБЛОК? ========== -->
-    <section id="about" class="container features">
-      <h2>Что такое газоблок и почему его выбирают</h2>
-      <p style="color:var(--muted)">Коротко: газоблок (газобетон) — это легкий ячеистый бетон с хорошими тепло- и звукоизоляционными свойствами. Ниже — основные преимущества.</p>
-
-      <!-- Сетка с преимуществами — каждая карточка объясняет одно преимущество -->
-      <div class="features-grid">
-        <article class="feature">
-          <!-- Иконка в SVG (встроена — нет внешних зависимостей) -->
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" stroke="#06b6d4" stroke-width="1.5" />
-            <path d="M8 12l2.5 3L16 9" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <div>
-            <h5>Экологичность</h5>
-            <p>Материал базируется на природных компонентах и не выделяет вредных веществ.</p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="3" y="6" width="18" height="12" rx="2" stroke="#06b6d4" stroke-width="1.5" />
-            <path d="M8 10h8" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-          <div>
-            <h5>Энергоэффективность</h5>
-            <p>Хорошая теплоизоляция снижает затраты на отопление.</p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3 12h18" stroke="#06b6d4" stroke-width="1.5" />
-            <path d="M6 8v8" stroke="#06b6d4" stroke-width="1.5" />
-            <path d="M12 8v8" stroke="#06b6d4" stroke-width="1.5" />
-          </svg>
-          <div>
-            <h5>Экономичность</h5>
-            <p>Низкий расход раствора и быстрая кладка сокращают стоимость строительства.</p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="4" y="4" width="16" height="16" rx="2" stroke="#06b6d4" stroke-width="1.5" />
-            <path d="M8 12h8" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-          <div>
-            <h5>Огнестойкость</h5>
-            <p>Газоблок выдерживает высокие температуры и не горит как древесина.</p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 20h16" stroke="#06b6d4" stroke-width="1.5" />
-            <path d="M6 16l6-9 6 9" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <div>
-            <h5>Морозостойкость</h5>
-            <p>Подходит для регионов с циклическим замораживанием/оттаиванием.</p>
-          </div>
-        </article>
-
-        <article class="feature">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="#06b6d4" stroke-width="1.4" />
-            <path d="M8 13h8" stroke="#06b6d4" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-          <div>
-            <h5>Высокая прочность</h5>
-            <p>При правильной кладке и армировании блоки демонстрируют высокую несущую способность.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Добавим якорь каталога, чтобы кнопка перехода работала сразу -->
-    <section id="catalog" class="container" style="padding-bottom:40px">
-      <h2>Каталог</h2>
-      <p style="color:var(--muted)">Здесь позже разместим карточки товаров, фильтры по плотности, размеру и цене, а также калькулятор расхода.</p>
-    </section>
-
-    <!-- Контакты (якорь) -->
-    <section id="contacts" class="container" style="padding-bottom:80px">
-      <h2>Контакты</h2>
-      <p style="color:var(--muted)">Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a> — Почта: <a href="mailto:info@gazo-block.example">info@gazo-block.example</a></p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <small>© <span id="year"></span> gazo-block — Все права защищены</small>
-    </div>
-  </footer>
-
-  <script>
-    // Простая скриптовая логика:
-    // 1) Подставляем текущий год в футер
-    // 2) Плавный скролл при переходе по якорям
-
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Делегируем обработчик кликов для всех внутренних ссылок-якорей
-    document.addEventListener('click', function(e){
-      const t = e.target.closest('a');
-      if(!t) return;
-      const href = t.getAttribute('href');
-      if(href && href.startsWith('#')){
-        // предотвращаем стандартный скачок — делаем плавную прокрутку
-        e.preventDefault();
-        const el = document.querySelector(href);
-        if(el){
-          el.scrollIntoView({behavior:'smooth', block:'start'});
-        }
-      }
-    });
-  </script>
+            // При клике на ссылки делаем плавный выход перед навигацией
+            document.addEventListener('click', function (e) {
+                const a = e.target.closest('a');
+                if (!a) return;
+                const href = a.getAttribute('href');
+                // внутренние ссылки на другие html-страницы
+                if (href && href.endsWith('.html')) {
+                    e.preventDefault();
+                    // добавляем класс выхода
+                    page.classList.add('is-exiting');
+                    // ждём конец анимации и навигируем
+                    setTimeout(() => { window.location = href; }, 260);
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

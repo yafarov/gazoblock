@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>gazo-block — Каталог</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f7fafc;--muted:#64748b;--accent:#0ea5a4;--card:#fff;--container:1100px;--shadow:0 6px 20px rgba(16,24,40,0.08);--fade-duration:260ms}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui, -apple-system, "Segoe UI", Roboto, Arial;background:var(--bg);color:#0f172a}
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;background:rgba(255,255,255,0.9);backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(15,23,42,0.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--accent)}
+    .nav-links{display:flex;gap:12px}
+    .nav-links a{text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:10px}
+
+    main{padding:28px 0}
+    .catalog-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .filters{display:flex;gap:10px;align-items:center}
+    .filter-btn{padding:8px 12px;border-radius:999px;border:1px solid rgba(6,182,212,0.12);background:var(--card);cursor:pointer}
+    .filter-btn.active{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#fff;border-color:transparent}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .card h4{margin:0;font-size:16px}
+    .meta{color:var(--muted);font-size:14px}
+    .buy{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+    .price{font-weight:700}
+
+    @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}.catalog-top{flex-direction:column;align-items:flex-start}}
+
+    /* Плавный вход страницы */
+    .page-fade{transition:opacity var(--fade-duration) ease;opacity:1}
+    .page-fade.is-exiting{opacity:0}
+  </style>
+</head>
+<body>
+  <div id="page" class="page-fade">
+    <header>
+      <div class="container nav">
+        <div class="logo">gazo-block</div>
+        <nav class="nav-links">
+          <a href="index.html">Главная</a>
+          <a href="#">О нас</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="catalog-top">
+        <h2>Каталог — Газоблоки</h2>
+        <div class="filters">
+          <span>Категория:</span>
+          <!-- Кнопка фильтра для D600 (активна по умолчанию) -->
+          <button class="filter-btn active" data-category="D600">D600</button>
+          <button class="filter-btn" data-category="D500">D500</button>
+          <button class="filter-btn" data-category="D400">D400</button>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite">
+        <!-- Карточки товара будут рендериться здесь через JS -->
+      </div>
+
+      <section id="contacts" style="margin-top:36px">
+        <h3>Контакты</h3>
+        <p style="color:var(--muted)">Телефон: <a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+      </section>
+    </main>
+
+    <footer style="padding:28px 0;text-align:center;color:var(--muted)"><small>© <span id="year"></span> gazo-block</small></footer>
+  </div>
+
+  <script>
+    // Данные товаров — в реальном проекте берутся с сервера или JSON-файла
+    const products = [
+      {id:1,category:'D600',size:'10x30x60',price:10,image:'images/gazoblock.jpg'},
+      {id:2,category:'D600',size:'15x30x60',price:14,image:'images/gazoblock.jpg'},
+      {id:3,category:'D600',size:'20x30x60',price:19,image:'images/gazoblock.jpg'},
+      {id:4,category:'D600',size:'25x30x60',price:24,image:'images/gazoblock.jpg'},
+      {id:5,category:'D600',size:'30x30x60',price:29,image:'images/gazoblock.jpg'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${p.image}" alt="Газоблок ${p.size}" onerror="this.style.display='none'"/>
+          <h4>Газоблок ${p.size}</h4>
+          <div class="meta">Категория: ${p.category}</div>
+          <div class="buy"><div class="price">${p.price} сомони</div><a class="btn" href="#">Купить</a></div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Активный фильтр по умолчанию — D600
+    let active = 'D600';
+    function applyFilter(){
+      const filtered = products.filter(p=>p.category === active);
+      render(filtered);
+    }
+
+    buttons.forEach(b=>{
+      b.addEventListener('click', ()=>{
+        buttons.forEach(x=>x.classList.remove('active'));
+        b.classList.add('active');
+        active = b.dataset.category;
+        applyFilter();
+      });
+    });
+
+    // Инициализация
+    applyFilter();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Плавная навигация обратно (в catalog мы тоже обрабатываем клики для html-ссылок)
+    (function(){
+      const page = document.getElementById('page');
+      document.addEventListener('click', function(e){
+        const a = e.target.closest('a');
+        if(!a) return;
+        const href = a.getAttribute('href');
+        if(href && href.endsWith('.html')){
+          e.preventDefault();
+          page.classList.add('is-exiting');
+          setTimeout(()=>{ window.location = href; }, 260);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
